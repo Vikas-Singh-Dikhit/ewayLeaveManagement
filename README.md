@@ -1,73 +1,82 @@
-# Welcome to your Lovable project
+# ewayLeaveManagement
 
-## Project info
+> **Modern Enterprise Leave Management Web Application** built with **React 18**, **TypeScript**, **Vite**, **shadcn/ui**, **TanStack Query**, and **PWA** support.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## Overview
 
-There are several ways of editing your application.
+`ewayLeaveManagement` is a responsive leave-management portal supporting employee leave requests, multi-level approvals, HR administration, leave policy & holiday management, balance adjustments, audit logging, and reporting.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Key Features
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Employee Self-Service:** Apply for leave (`ApplyLeave`), view leave balances (`LeaveBalanceCards`), and track request statuses (`MyLeaves`).
+- **Manager & HR Approvals:** Dedicated approval queue (`Approvals`) with interactive `ApprovalDialog` and `LeaveRequestCard` components.
+- **HR Administration:** Manage employees (`EmployeeManagement`), leave policies (`LeavePolicyManagement`), holidays (`HolidayManagement`), and balance adjustments (`LeaveAdjustments`).
+- **Governance & Analytics:** Audit log viewer (`AuditLogs`), reporting (`Reports`), and dashboard KPIs (`Dashboard`).
+- **Progressive Web App (PWA):** Offline-ready manifest and service worker bundling via `vite-plugin-pwa`.
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Architecture
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+```mermaid
+flowchart LR
+    User["Employee / Manager / HR"] --> App["React 18 + Vite SPA"]
+    App --> Contexts["AuthContext / LeaveContext / HRContext"]
+    App --> Query["TanStack React Query"]
+    App --> Pages["Dashboard / ApplyLeave / Approvals / HR Admin / Reports"]
+    App --> PWA["vite-plugin-pwa Service Worker"]
+```
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Technology Stack
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+- **Frontend:** React 18, TypeScript 5.8, Vite 5 (SWC), React Router DOM 6
+- **UI Components:** shadcn/ui (Radix UI primitives), Tailwind CSS 3, Lucide Icons, Recharts
+- **Forms & Validation:** React Hook Form, Zod, `@hookform/resolvers`
+- **State & Caching:** TanStack React Query 5, React Contexts (`AuthContext`, `LeaveContext`, `HRContext`)
+- **PWA:** `vite-plugin-pwa`, Workbox
 
-# Step 3: Install the necessary dependencies.
-npm i
+---
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── common/          # PageHeader, StatsCard
+│   ├── layout/          # AppLayout, Sidebar
+│   ├── leave/           # ApprovalDialog, LeaveApplicationForm, LeaveBalanceCards, LeaveRequestCard
+│   └── ui/              # shadcn/ui primitives
+├── contexts/            # AuthContext, LeaveContext, HRContext
+├── pages/               # Login, Dashboard, ApplyLeave, MyLeaves, Approvals, HR & Reports
+└── App.tsx              # Application routes & providers
+```
+
+---
+
+## Installation & Running Locally
+
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Build & Lint
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build      # Production Vite bundle
+npm run lint       # ESLint check
+npm run preview    # Preview production build
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Security Considerations
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Store any backend API endpoints or keys in `.env` files (never commit `.env` to Git).
+- See [SECURITY.md](SECURITY.md) for reporting guidelines.
